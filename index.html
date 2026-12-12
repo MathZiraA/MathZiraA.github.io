@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathziraa.github.io/">
 <meta property="og:title" content="Matheus Ziravello — Redes, Cloud, Segurança e Desenvolvimento">
-<meta property="og:description" content="Estagiário de TI, criador do FlowGest e técnico em Redes pelo SENAI. Projetos, stack e certificações.">
+<meta property="og:description" content="Estagiário de TI em redes, cloud e cibersegurança; técnico em Redes pelo SENAI, autor do SennaGuard. Projetos, stack e certificações.">
 <meta property="og:image" content="https://avatars.githubusercontent.com/MathZiraA?size=400">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -348,7 +348,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <div class="stats reveal">
         <div class="stat"><b data-count="13">0</b><em>Certificações</em></div>
         <div class="stat"><b data-count="4">0</b><em>Clouds · AWS Azure GCP OCI</em></div>
-        <div class="stat"><b data-count="16">0</b><em>Projetos</em></div>
+        <div class="stat"><b data-count="17">0</b><em>Projetos</em></div>
         <div class="stat"><b data-count="2">0</b><em>Estágios em TI</em></div>
       </div>
     </div>
@@ -357,7 +357,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <section class="sec" id="trajetoria">
     <div class="sec-head reveal">
       <span class="sec-num">02</span><h2 class="sec-title">Trajetória</h2>
-      <span class="sec-note">atualizado out/2026</span>
+      <span class="sec-note">atualizado dez/2026</span>
     </div>
     <div class="tl reveal">
       <div class="tl-item live">
@@ -382,7 +382,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="tl-when">Jan 2025 — Dez 2026</div>
         <h3>Técnico em Redes de Computadores</h3>
         <div class="tl-org">SENAI São Caetano do Sul · Cyber e IA</div>
-        <p>Infraestrutura, roteamento e switching, segurança de perímetro, virtualização e serviços de rede. Base das três certificações CCNA.</p>
+        <p>Infraestrutura, roteamento e switching, segurança de perímetro, virtualização e serviços de rede. Base das três certificações CCNA. TCC: <a href="/sennaguard/" style="color:var(--ember)">SennaGuard</a>, NOC de redundância com IA, aprovado e apresentado no Integra SENAI 2026.</p>
       </div>
       <div class="tl-item">
         <div class="tl-when">Abr 2026 — Dez 2027</div>
@@ -606,14 +606,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/grafana/grafana-original.svg" alt="">
           <img src="https://cdn.simpleicons.org/mikrotik/EDEDEF" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt=""></div></div>
-        <h3>NOC SENAI · Redundância Fibra x Rádio</h3>
-        <p>TCC do Técnico em Redes: NOC que monitora o enlace entre duas unidades com MikroTik e OSPF (fibra principal, rádio de backup), detecta e cronometra o failover em segundos com Zabbix 7 e Grafana, e investiga cada incidente com um analista de IA (Gemini) com ferramentas somente leitura. Inclui o SennaGuard, painel próprio em FastAPI + React com chamados com SLA e registro encadeado por SHA-256.</p>
+        <h3>SennaGuard · NOC de redundância com IA</h3>
+        <p>Meu TCC no SENAI, que liderei: um NOC que mantém a rede de duas unidades no ar. Quando a fibra cai, o rádio assume via OSPF em <strong>3,9 s</strong> (medido em bancada real com MikroTik), o Zabbix alerta e um analista de IA investiga sozinho e entrega linha do tempo, causa e ações. Painel próprio em FastAPI + React com chamados, SLA e acesso por perfil.</p>
         <div class="tags"><span class="tag">Zabbix 7</span><span class="tag">Grafana</span><span class="tag">MikroTik</span><span class="tag">OSPF</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">IA</span></div>
-        <a class="card-link" href="https://github.com/MathZiraA/noc-senai-tcc" target="_blank" rel="noopener">Ver no GitHub →</a>
+        <a class="card-link" href="/sennaguard/">Ver o case completo →</a>
+        <a class="card-link" href="https://github.com/MathZiraA/SennaGuard" target="_blank" rel="noopener">Código no GitHub →</a>
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/02</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/02 · AIOps</span><div class="logos">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kubernetes/kubernetes-original.svg" alt="">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt=""></div></div>
+        <h3>Hermes Sentinel</h3>
+        <p>AIOps self-hosted para Kubernetes: um time de agentes de IA vigia o cluster, detecta anomalias sem custo de IA, investiga a causa raiz por ferramentas MCP somente leitura e propõe a correção. Nada muda no cluster sem aprovação humana, e cada incidente vira memória para os próximos.</p>
+        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Agentes de IA</span><span class="tag">MCP</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Helm</span></div>
+        <a class="card-link" href="https://github.com/MathZiraA/Hermes-Sentinel-AIOps" target="_blank" rel="noopener">Ver no GitHub →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="card-idx">/03</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/kubernetes/kubernetes-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="">
@@ -625,7 +638,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/03 · produção</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/04 · produção</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="">
@@ -637,7 +650,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/04</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/05</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="">
           <img src="https://cdn.simpleicons.org/anthropic/EDEDEF" alt=""></div></div>
@@ -648,18 +661,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/05</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/06</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/terraform/terraform-original.svg" alt=""></div></div>
         <h3>TechStock</h3>
         <p>Projeto integrador do 3º semestre: infraestrutura de um sistema de controle de estoque em AWS e Azure, provisionada com Terraform, com banco RDS, dashboard em Power BI, topologia documentada e relatórios de custo mensais das duas nuvens.</p>
         <div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Terraform</span><span class="tag">RDS</span><span class="tag">Power BI</span></div>
-        <a class="card-link" href="https://github.com/MathZiraA/Projeto-Final-Redes-3-Semestre-ENTREGA-AWS-AZURE-FINAL" target="_blank" rel="noopener">Ver no GitHub →</a>
+        <a class="card-link" href="https://github.com/MathZiraA/techstock-multicloud" target="_blank" rel="noopener">Ver no GitHub →</a>
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/06</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/07</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/azure/azure-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nginx/nginx-original.svg" alt=""></div></div>
@@ -669,7 +682,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/07</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/08</span><div class="logos">
           <img src="https://cdn.simpleicons.org/vmware/EDEDEF" alt="">
           <img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Zabbix_logo_square.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/grafana/grafana-original.svg" alt=""></div></div>
@@ -679,28 +692,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/08</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/09</span><div class="logos">
           <img src="https://cdn.simpleicons.org/pfsense/EDEDEF" alt="">
           <img src="https://api.iconify.design/lucide/factory.svg?color=%23EDEDEF" alt="">
           <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23FF6B1A" alt=""></div></div>
         <h3>Segurança de Rede Industrial</h3>
         <p>Projeto de segurança para um ambiente industrial (TI e OT) com pfSense como firewall central: segmentação entre a rede corporativa e a rede de produção com servidor SCADA, acesso remoto seguro e políticas alinhadas às boas práticas de segurança industrial.</p>
         <div class="tags"><span class="tag">pfSense</span><span class="tag">OT/SCADA</span><span class="tag">Segmentação</span><span class="tag">VPN</span></div>
-        <a class="card-link" href="https://github.com/MathZiraA/PROJETO-INFRAESTRUTURA-COM-PFSENSE" target="_blank" rel="noopener">Ver no GitHub →</a>
+        <a class="card-link" href="https://github.com/MathZiraA/seguranca-rede-industrial-pfsense" target="_blank" rel="noopener">Ver no GitHub →</a>
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/09</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/10</span><div class="logos">
           <img src="https://cdn.simpleicons.org/espressif/E7352C" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt=""></div></div>
         <h3>Carrinho Autônomo</h3>
         <p>Robô móvel com ESP32 programado em C++: segue linha com sensores infravermelhos, detecta obstáculos com sensor de distância a laser (ToF) e executa manobras de desvio antes de retomar a rota, com quatro motores DC e LEDs de status.</p>
         <div class="tags"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">Sensores</span><span class="tag">Robótica</span></div>
-        <a class="card-link" href="https://github.com/MathZiraA/Projeto-Final-Redes-1-SEMESTRE" target="_blank" rel="noopener">Ver no GitHub →</a>
+        <a class="card-link" href="https://github.com/MathZiraA/carrinho-autonomo-esp32" target="_blank" rel="noopener">Ver no GitHub →</a>
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/10</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/11</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="">
           <img src="https://api.iconify.design/lucide/message-circle.svg?color=%23EDEDEF" alt=""></div></div>
         <h3>Assistente WhatsApp com IA</h3>
@@ -709,7 +722,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/11</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/12</span><div class="logos">
           <img src="https://cdn.simpleicons.org/pfsense/EDEDEF" alt="">
           <img src="https://cdn.simpleicons.org/fortinet/EE3124" alt="">
           <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23FF6B1A" alt=""></div></div>
@@ -719,7 +732,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/12</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/13</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/googlecloud/googlecloud-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/grafana/grafana-original.svg" alt=""></div></div>
@@ -729,7 +742,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/13</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/14</span><div class="logos">
           <img src="https://cdn.simpleicons.org/cisco/1BA0D7" alt="">
           <img src="https://api.iconify.design/lucide/router.svg?color=%23EDEDEF" alt=""></div></div>
         <h3>Cisco Network Lab</h3>
@@ -738,7 +751,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/14</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/15</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/windows11/windows11-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="">
           <img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Zabbix_logo_square.svg" alt=""></div></div>
@@ -748,7 +761,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/15</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/16</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nginx/nginx-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/apache/apache-original.svg" alt="">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt=""></div></div>
@@ -758,7 +771,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       </article>
 
       <article class="card">
-        <div class="card-top"><span class="card-idx">/16</span><div class="logos">
+        <div class="card-top"><span class="card-idx">/17</span><div class="logos">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" alt="">
           <img src="https://cdn.simpleicons.org/mqtt/EDEDEF" alt=""></div></div>
         <h3>IoT Network</h3>
@@ -887,7 +900,7 @@ const certs = [
 const row = certs.map(([k,v]) => '<div class="mq"><s>&#9670;</s>' + k + ' <span style="color:var(--txt-mute)">/</span> ' + v + '</div>').join('');
 document.getElementById('track').innerHTML = row + row;
 
-const roles = ['Estagiário de TI @ Compre & Alugue Agora','Criador do FlowGest · Full Stack','Infraestrutura de redes','Segurança e firewall','Multi-cloud: AWS · Azure · GCP','Eng. de Software @ FIAP · 2027'];
+const roles = ['Estagiário de TI @ Compre & Alugue Agora','NOC & Observabilidade · SennaGuard','Infraestrutura de redes','Segurança e firewall','Multi-cloud: AWS · Azure · GCP','Eng. de Software @ FIAP · 2027'];
 const roleEl = document.getElementById('role');
 if (reduce) { roleEl.innerHTML = '<b>' + roles[0] + '</b>'; }
 else {
@@ -912,7 +925,8 @@ const lines = [
   ['tv',' 5  fortinet            5 ms   fca · fcf\n'],
   ['tv',' 6  tips-tecnologia     3 ms   estágio ti\n'],
   ['tv',' 7  flowgest            2 ms   saas em produção\n'],
-  ['tv',' 8  compre-alugue       1 ms   '],['tp','destino alcançado\n\n'],
+  ['tv',' 8  sennaguard          2 ms   tcc · failover 3,9 s\n'],
+  ['tv',' 9  compre-alugue       1 ms   '],['tp','destino alcançado\n\n'],
   ['tp','$ '],['tk','systemctl status perfil\n'],
   ['tv','● perfil.service — '],['tp','active (running)\n'],
   ['tv','   next: fiap · eng. de software 2027\n'],

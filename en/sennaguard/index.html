@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SennaGuard — AI-assisted redundancy NOC · Matheus Ziravello</title>
+<meta name="description" content="SennaGuard: a NOC that keeps two sites online. Fiber → radio failover in 3.9 s and an AI analyst that investigates every incident. SENAI 2026 capstone.">
+<link rel="alternate" hreflang="en" href="https://mathziraa.github.io/sennaguard/">
+<link rel="alternate" hreflang="en" href="https://mathziraa.github.io/en/sennaguard/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathziraa.github.io/en/sennaguard/">
+<meta property="og:title" content="SennaGuard — Your network always up. And under control.">
+<meta property="og:description" content="Fiber/radio redundancy NOC: 3.9 s failover and AI that investigates incidents. SENAI 2026 capstone.">
+<meta property="og:image" content="https://mathziraa.github.io/assets/sennaguard/bancada-detalhe.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#08080A;--surface:#101013;--raised:#16171B;--line:#232428;--line-hi:#33343A;--txt:#EDEDEF;--txt-dim:#9A9BA2;--txt-mute:#65666D;--ember:#FF6B1A;--ember-hi:#FF8A45;--ember-deep:#C9430A;--ok:#3DDC97;--mono:'JetBrains Mono',ui-monospace,monospace;--display:'Space Grotesk',sans-serif;--body:'Inter',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:var(--body);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.22;mask-image:radial-gradient(ellipse 85% 50% at 50% 0%,#000 20%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 85% 50% at 50% 0%,#000 20%,transparent 78%)}
+.shell{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 28px}
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(8,8,10,.85);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;letter-spacing:.05em}
+.nav a{text-decoration:none;color:var(--txt-dim)}
+.nav a:hover{color:var(--ember)}
+.langs{display:flex;border:1px solid var(--line-hi);border-radius:2px;font-size:11px}
+.langs b,.langs a{padding:4px 9px;font-weight:400}
+.langs b{background:var(--ember);color:#08080A}
+.hero{padding:84px 0 56px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--ember)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,84px);line-height:.95;letter-spacing:-.035em;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--ember)}
+.lede{font-size:18px;color:var(--txt-dim);max-width:720px}
+.lede b{color:var(--txt);font-weight:500}
+.pulse{margin:34px 0 0;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:18px 20px}
+.pulse svg{width:100%;height:70px;display:block}
+.pulse path{fill:none;stroke:var(--ember);stroke-width:2;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.2s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:900}60%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.2}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.kpi{background:var(--surface);padding:20px 22px}
+.kpi b{display:block;font-family:var(--display);font-size:34px;font-weight:600;color:var(--ember);letter-spacing:-.02em;line-height:1.05}
+.kpi em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--txt-mute);letter-spacing:.08em;text-transform:uppercase}
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--ember);letter-spacing:.14em;margin-bottom:8px}
+h2{font-family:var(--display);font-size:clamp(26px,3.6vw,38px);font-weight:600;letter-spacing:-.02em;margin-bottom:20px}
+p{color:var(--txt-dim);font-size:16px;margin-bottom:14px;max-width:760px}
+p strong{color:var(--txt);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.list{list-style:none;display:grid;gap:12px;margin-top:6px}
+.list li{position:relative;padding-left:22px;color:var(--txt-dim);font-size:15.5px}
+.list li::before{content:'';position:absolute;left:0;top:10px;width:8px;height:8px;border:1px solid var(--ember);transform:rotate(45deg)}
+.list li b{color:var(--txt);font-weight:500}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+.step{background:var(--surface);padding:22px}
+.step i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ember);letter-spacing:.1em}
+.step h3{font-family:var(--display);font-size:18px;font-weight:600;margin:6px 0 6px}
+.step p{font-size:14px;margin:0}
+figure{border:1px solid var(--line);background:var(--surface);border-radius:6px;overflow:hidden}
+figure img{width:100%}
+figcaption{font-family:var(--mono);font-size:11px;color:var(--txt-mute);padding:10px 14px;letter-spacing:.04em;border-top:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.gallery .tall{grid-row:span 2}
+.gallery .tall img{height:100%;object-fit:cover}
+.shots{display:grid;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11px;color:var(--txt-mute);letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+td{color:var(--txt-dim)}
+td b{color:var(--ember);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{font-family:var(--mono);font-size:11px;color:var(--txt-dim);border:1px solid var(--line-hi);padding:5px 10px;border-radius:2px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:13px 22px;border-radius:2px;text-decoration:none;border:1px solid var(--line-hi);color:var(--txt);transition:all .25s}
+.btn:hover{border-color:var(--ember);color:var(--ember)}
+.btn.solid{background:var(--ember);border-color:var(--ember);color:#08080A;font-weight:500}
+.btn.solid:hover{background:transparent;color:var(--ember)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-family:var(--mono);font-size:11px;color:var(--txt-mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.two,.gallery{grid-template-columns:1fr}.kpis,.flow{grid-template-columns:1fr 1fr}.gallery .tall{grid-row:auto}}
+@media(prefers-reduced-motion:reduce){.pulse path{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav class="nav"><div class="nav-in">
+  <a href="/en/#projetos">← mmz@infra:~/projects</a>
+  <div class="langs"><a href="/sennaguard/" hreflang="pt-BR" lang="pt-BR">PT</a><b>EN</b></div>
+</div></nav>
+
+<main class="shell">
+  <header class="hero">
+    <div class="eyebrow">Case study · SENAI 2026 capstone · Led by me</div>
+    <h1>SennaGuard<br><em>Your network, always up.</em></h1>
+    <p class="lede">A <b>NOC</b> that keeps two sites talking when the main link fails, <b>measures failover in seconds</b> and uses <b>AI to investigate every incident</b> — all on a real bench with MikroTik routers, radio antennas and a server running Zabbix, Grafana and a custom console.</p>
+    <div class="pulse" aria-hidden="true">
+      <svg viewBox="0 0 900 70" preserveAspectRatio="none"><path d="M0 40 H330 L350 40 L365 8 L380 62 L395 22 L410 40 H900"/></svg>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>3.9 s</b><em>from fiber loss to radio takeover</em></div>
+      <div class="kpi"><b>~2 s</b><em>to detect the outage</em></div>
+      <div class="kpi"><b>0%</b><em>loss when returning to fiber</em></div>
+      <div class="kpi"><b>8 · 2 months</b><em>people · development</em></div>
+    </div>
+    <div class="cta">
+      <a class="btn solid" href="https://github.com/MathZiraA/SennaGuard" target="_blank" rel="noopener">Code on GitHub →</a>
+      <a class="btn" href="#resultados">See results</a>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-num">01 · THE PROBLEM</div>
+    <h2>The link drops, the branch stops. And nobody knows why.</h2>
+    <div class="two">
+      <div>
+        <p>Companies with more than one site depend on the link between them to sell, bill and serve customers. When it fails, <strong>every offline minute costs money</strong> — and a backup link is not enough if nobody notices the switch or knows whether the backup is healthy.</p>
+        <p>The second problem comes after: <strong>understanding the incident</strong>. The technician has to open Zabbix, log into the router, cross-check logs and timestamps. That can take longer than the outage itself.</p>
+      </div>
+      <ul class="list">
+        <li><b>Availability:</b> the network must stay up on its own.</li>
+        <li><b>Visibility:</b> know within seconds what failed and what took over.</li>
+        <li><b>Diagnosis:</b> reach the cause without hunting through 4 screens.</li>
+        <li><b>Operations:</b> tickets, SLA and history in one place.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-num">02 · THE SOLUTION</div>
+    <h2>From outage to report, hands-free</h2>
+    <p>Headquarters and Branch are connected by two paths under <strong>OSPF</strong>: <strong>fiber</strong> (cost 10) carries traffic and <strong>radio</strong> (cost 100) takes over when it degrades or fails. SennaGuard instruments this link end to end:</p>
+    <div class="flow">
+      <div class="step"><i>01 · DETECT</i><h3>Zabbix 7</h3><p>SNMP and ping every 1–5 s; nine triggers tell apart fiber down, radio taking over, isolated branch and slow failover.</p></div>
+      <div class="step"><i>02 · CONVERGE</i><h3>OSPF</h3><p>Traffic moves to radio automatically, and the NOC times every switchover.</p></div>
+      <div class="step"><i>03 · INVESTIGATE</i><h3>AI analyst</h3><p>An LLM with six read-only tools over Zabbix and MikroTik delivers timeline, cause, impact and actions.</p></div>
+      <div class="step"><i>04 · OPERATE</i><h3>SennaGuard console</h3><p>Alerts, SLA tickets, configuration backups, failover tests and role-based access.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-num">03 · IN PRACTICE</div>
+    <h2>A custom console, built for operators</h2>
+    <div class="shots">
+      <figure><img src="/assets/sennaguard/painel.jpg" alt="SennaGuard console: fiber latency, traffic, active path and alerts" loading="lazy"><figcaption>HQ ⇄ Branch link view: latency, traffic, active path and alerts in real time (SSE).</figcaption></figure>
+      <figure><img src="/assets/sennaguard/05-alerta-detalhe.jpg" alt="Alert with AI analyst predicting radio degradation" loading="lazy"><figcaption>The AI does more than explain outages: here it <b style="color:var(--ember)">predicts</b> radio latency will exceed 50 ms within 30 min and suggests checking the antennas (UI in Portuguese).</figcaption></figure>
+      <div class="two">
+        <figure><img src="/assets/sennaguard/chamados.jpg" alt="SLA tickets" loading="lazy"><figcaption>Automatic tickets with SLA and a SHA-256 hash-chained log.</figcaption></figure>
+        <figure><img src="/assets/sennaguard/alertas.jpg" alt="Alerts and incidents" loading="lazy"><figcaption>Alerts grouped by incident and severity.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-num">04 · ARCHITECTURE</div>
+    <h2>From link to alert</h2>
+    <figure><img src="/assets/sennaguard/arquitetura.png" alt="SennaGuard architecture" loading="lazy"><figcaption>Debian 12 server on VMware ESXi in the HQ LAN. No address or secret is versioned.</figcaption></figure>
+    <div class="tags" style="margin-top:18px">
+      <span class="tag">Zabbix 7.0 LTS</span><span class="tag">Grafana</span><span class="tag">SNMP</span><span class="tag">MikroTik RouterOS 7</span><span class="tag">OSPF</span><span class="tag">Ubiquiti PowerBeam</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">Google Gemini</span><span class="tag">Debian 12</span><span class="tag">VMware ESXi</span><span class="tag">Apache + HTTPS</span>
+    </div>
+  </section>
+
+  <section class="sec" id="resultados">
+    <div class="sec-num">05 · RESULTS ON A REAL BENCH</div>
+    <h2>Measured, not estimated</h2>
+    <table>
+      <tr><th>Metric</th><th>Result</th></tr>
+      <tr><td>Failover convergence (fiber → radio)</td><td><b>3.9 s</b></td></tr>
+      <tr><td>Outage detection</td><td><b>~2 s</b> (1 s probe)</td></tr>
+      <tr><td>Fiber latency</td><td>~0.6 ms, stable OSPF</td></tr>
+      <tr><td>Radio link</td><td>−53/−52 dBm, 0% loss, 6.4 ms</td></tr>
+      <tr><td>Return to fiber</td><td>no loss</td></tr>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-num">06 · THE BENCH</div>
+    <h2>Shown at Integra SENAI 2026</h2>
+    <div class="gallery">
+      <figure class="tall"><img src="/assets/sennaguard/matheus-bancada.jpg" alt="Matheus Ziravello at the SennaGuard bench" loading="lazy"><figcaption>São Paulo Hub · FIESP/SENAI</figcaption></figure>
+      <figure><img src="/assets/sennaguard/bancada-detalhe.jpg" alt="Antennas, routers and console" loading="lazy"><figcaption>Radio antennas, MikroTik routers and the console.</figcaption></figure>
+      <figure><img src="/assets/sennaguard/bancada-mesa.jpg" alt="Bench with laptops and monitor" loading="lazy"><figcaption>SennaGuard running on the laptops and monitor.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-num">07 · MY ROLE</div>
+    <h2>End-to-end leadership</h2>
+    <ul class="list">
+      <li><b>Leadership:</b> coordinated the 8-person team, scope and deliveries over about 2 months.</li>
+      <li><b>Network:</b> topology, cost-based OSPF, /32 loopbacks and MikroTik configuration.</li>
+      <li><b>Monitoring:</b> Zabbix via API, triggers, failover timing and Grafana dashboards.</li>
+      <li><b>Platform:</b> SennaGuard console in FastAPI + React/TypeScript, with roles, tickets and SLA.</li>
+      <li><b>AI and automation:</b> read-only-tool analyst, installers and Python scripts.</li>
+    </ul>
+    <div class="cta">
+      <a class="btn solid" href="https://github.com/MathZiraA/SennaGuard" target="_blank" rel="noopener">Code on GitHub →</a>
+      <a class="btn" href="/en/#contato">Get in touch</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 <b style="color:var(--txt-dim);font-weight:400">Matheus Maciel Ziravello</b></span>
+    <a href="/en/" style="text-decoration:none">mathziraa.github.io</a>
+  </footer>
+</main>
+</body>
+</html>
